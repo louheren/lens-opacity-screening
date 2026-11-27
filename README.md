@@ -17,9 +17,26 @@ This compact package contains training/evaluation code, fixed sample partitions,
 | `predictions/` | One SLID five-model score file and five worker score files |
 | `settings.json` | Seeds, thresholds and sample counts |
 
-Raw images, worker Excel index and weights are supplied separately. Their download locations have not yet been assigned. Original SLID data: https://github.com/xumingyu-hub/SLID . See `CITATION.md` and `LICENSE_NOTICE.md`.
+Raw images, the worker Excel index and trained weights are not included in the code package. Model weights are provided separately through [GitHub Releases](https://github.com/louheren/lens-opacity-screening/releases). Access arrangements for the worker photographs and Excel index have not yet been specified. Original SLID data: https://github.com/xumingyu-hub/SLID . See `CITATION.md` and `LICENSE_NOTICE.md`.
 
 ## Data and trained weights
+
+### Download model weights
+
+Open [the model releases page](https://github.com/louheren/lens-opacity-screening/releases), expand **Assets** for the relevant release, and download the four checkpoint files listed below. Keep their filenames unchanged and place them in these directories relative to the repository root:
+
+| File | Destination directory | Purpose |
+|---|---|---|
+| `yolo_best.pt` | `weights/segmentation/` | Trained pupil segmentation model |
+| `moderate_last_stage_head_final.pth` | `weights/worker/` | Final radiation-worker classifier, with the last stage and classification head fine-tuned |
+| `EfficientNetB7_best.pth` | `weights/slid/` | SLID-trained classifier, used for worker fine-tuning and the unadapted comparison |
+| `moderate_head_only_final.pth` | `weights/worker/` | Worker classifier with only the classification head fine-tuned |
+
+The automatically generated **Source code (zip)** and **Source code (tar.gz)** archives do not contain these separately attached weights. If the repository is private, access requires signing in with a GitHub account that has permission to view it.
+
+`weights/weight_manifest.csv` records the expected filenames, sizes and SHA-256 hashes. The four checkpoints above cover the final worker model and its two classifier comparisons. Reproducing the full five-model SLID comparison additionally requires the optional checkpoints described in `weights/slid/README.md`.
+
+### Local directory layout
 
 ```text
 data/
@@ -93,4 +110,4 @@ The original CvT initialization/configuration snapshot still needs to be supplie
 - The SLID saved CvT/B4 predictions each differ by one classification from historical Table 1 point estimates. Numerical reproduction reports this saved prediction snapshot; it does not silently replace the historical table. The original bootstrap intervals were derived from these saved predictions.
 - The compact release relocates paths, extracts unchanged bootstrap functions and preserves the original worker validation-fold map. It also provides a checkpoint evaluation entry that reuses the original cropping/model/prediction functions. No retraining was performed while preparing the package.
 
-Upload the code and small tables as repository files. Large model files may be published as GitHub Release assets or through a separate download location, then placed in the folders above by users. The `.gitignore` intentionally excludes weights, raw photographs, workbooks and generated results from ordinary commits. Supply final download links, author citation and the selected code license before public release.
+Code and small tables are stored as repository files; trained model weights are distributed separately through [GitHub Releases](https://github.com/louheren/lens-opacity-screening/releases). Download the checkpoint attachments and place them in the folders above. The `.gitignore` intentionally excludes weights, raw photographs, workbooks and generated results from ordinary commits. Worker-data access arrangements, author citation and the selected code license still need to be finalized.
