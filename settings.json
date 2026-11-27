@@ -1,0 +1,29 @@
+{
+  "slid": {
+    "split_seed": 42,
+    "n_train": 1381,
+    "n_validation": 461,
+    "n_comparison": 461,
+    "default_threshold": 0.5,
+    "youden_threshold": 0.22256998717784882,
+    "youden_operator": ">=",
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 20260914
+  },
+  "worker": {
+    "source_run": "run_20261122_123621",
+    "split_seed": 20261119,
+    "training_seed": 20261117,
+    "threshold": 0.2226,
+    "operator": ">",
+    "n_workers": 231,
+    "n_photographs": 936,
+    "n_holdout_usable": 225,
+    "bootstrap_reps": 2000,
+    "bootstrap_unit": "participant",
+    "refit_epochs": {
+      "head_only": 11,
+      "last_stage_head": 45
+    }
+  }
+}

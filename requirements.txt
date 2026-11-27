@@ -1,0 +1,10 @@
+-r requirements-analysis.txt
+torch==2.6.0
+torchvision
+ultralytics
+transformers
+opencv-python
+seaborn
+tqdm
+openpyxl
+grad-cam

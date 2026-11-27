@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+results/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.xlsx
+*.zip
+data/worker/Photos/*
+!data/worker/Photos/README.md
+data/slid/Original_Slit-lamp_Images/*
+!data/slid/Original_Slit-lamp_Images/README.md
+data/slid/Annotations.csv
+**/Source_Crosswalk_Restricted.*
