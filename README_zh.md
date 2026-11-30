@@ -4,6 +4,12 @@
 
 **工作人员照片、Excel 索引和模型权重均未复制进来。对应目录已经建好。**
 
+模型权重通过 [GitHub Releases 发布页面](https://github.com/louheren/lens-opacity-screening/releases)单独提供，下载和放置方法见下文。放射工作人员原始照片和完整 Excel 索引不在本仓库公开，原因及申请方式见“放射工作人员数据可用性”。
+
+## 放射工作人员数据可用性
+
+本仓库不公开放射工作人员的原始裂隙灯照片和完整 Excel 索引。这些材料包含或关联职业健康影像及个体信息，公开可能带来隐私泄露和重新识别风险。为保护参与者隐私，并遵守适用的伦理审查和机构数据管理要求，原始照片及完整索引不提供公开下载。研究者如需使用，须联系论文中列出的通讯作者提交数据访问申请，说明研究目的和拟开展的分析；申请须经审核并取得适用的伦理及机构授权后方可提供数据，必要时还须签署数据使用协议。提交申请不代表一定获批。仓库内保留的部分 CSV 含研究编号及对应的划分、分割状态或预测结果，不含原始照片和完整 Excel 索引。
+
 ## 放射工作人员数据放哪里
 
 在 `data/worker/` 下放置这两项：
@@ -19,13 +25,15 @@ data/worker/
     ...
 ```
 
-直接保留原有 `Photos` 文件夹内的人编号、照片名和子文件夹结构。这里应放分割前完整的 **231 人、936 张照片**；分割后的 912 张可用照片由程序处理产生。
+仅在获得数据访问批准后，才可在本地数据目录中使用已获准的照片。直接保留原有 `Photos` 文件夹内的人编号、照片名和子文件夹结构。原始数据为分割前 **231 人、936 张照片**；分割后的 912 张可用照片由程序处理产生。不得将受控访问的照片、完整索引或身份对应表重新上传到公开仓库。
 
 Excel 使用 `Model_Index` 工作表；至少包含 `Participant_ID`、`Image_ID`、`Label`、`Relative_Path`。程序根据相对路径读取照片，不使用 `Absolute_Path`，公开副本可删除该列。**不要加入 `Source_Crosswalk_Restricted.xlsx` 身份对应表及整理备份。**
 
 `data/worker/` 已经提供的几个 CSV 应保留，它们记录固定分组、标签、分割状态、交叉验证分折和选择的训练轮次，供程序读取和核对。
 
-## 模型权重放哪里
+## 模型权重怎么下载、放哪里
+
+打开 [GitHub Releases 发布页面](https://github.com/louheren/lens-opacity-screening/releases)，展开相应版本的 **Assets（附件）**，下载下面四个权重文件。保留原文件名，按表中位置放入本地项目目录：
 
 | 文件 | 目标目录 | 用途 |
 |---|---|---|
@@ -33,11 +41,14 @@ Excel 使用 `Model_Index` 工作表；至少包含 `Participant_ID`、`Image_ID
 | `moderate_last_stage_head_final.pth` | `weights/worker/` | 最终工作人员混浊筛查模型 |
 | `EfficientNetB7_best.pth` | `weights/slid/` | SLID 训练的 B7；用于工作人员微调及未微调对照 |
 | `moderate_head_only_final.pth` | `weights/worker/` | 仅分类头微调的对照模型 |
-| `SimpleCNN_best.pth`、`EfficientNetB0_best.pth`、`EfficientNetB4_best.pth`、`CvT_best.pth` | `weights/slid/` | 可选：完整五模型对比 |
+
+页面自动生成的 **Source code (zip)** 和 **Source code (tar.gz)** 是代码压缩包，不包含单独上传的权重附件。如果仓库设为私有，需登录具有仓库访问权限的 GitHub 账号才能获取附件。
 
 工作人员的两个微调权重必须取自 **`run_20261122_123621`**。`weights/weight_manifest.csv` 列出了对应文件大小和 SHA-256，便于确认版本。
 
 **只使用最终工作人员模型，先放前两项即可。** 重新开展工作人员微调还需要第三项；复现三种适配策略比较再加入第四项。
+
+若需完整复现 SLID 五模型对比，还需在 `weights/slid/` 中另行提供 `SimpleCNN_best.pth`、`EfficientNetB0_best.pth`、`EfficientNetB4_best.pth` 和 `CvT_best.pth`。它们不属于上述四个核心权重。
 
 `weights/initialization/` 只用于从初始模型重新训练，放置 `yolov8n-seg.pt` 和 `cvt_13_224/`。其中 `yolov8n-seg.pt` 是初始化权重，与训练完成后的 `yolo_best.pt` 不同。原始 CvT 初始化配置尚需补齐，不能据此宣称已可完整复现 CvT 的训练过程。
 
@@ -83,6 +94,6 @@ SLID 原始照片放在 `data/slid/Original_Slit-lamp_Images/`，`Annotations.cs
 
 ## GitHub 如何放
 
-将这一精简目录内的代码、README、小型 CSV 和必要配置作为仓库内容。较大的权重可放在 GitHub 的 **Releases（发布附件）**，数据也可单独发布，然后在 README 中填写实际下载地址。下载后按上面的目录结构放回本地即可。
+代码、README、小型 CSV 和必要配置作为仓库内容，模型权重通过 [GitHub Releases](https://github.com/louheren/lens-opacity-screening/releases)单独提供。下载权重附件后，按上面的目录结构放回本地即可。放射工作人员原始照片及完整 Excel 索引不公开，获取条件见“放射工作人员数据可用性”。
 
-`.gitignore` 已排除权重、原始照片、Excel 和新生成的结果，因此把大文件放入本地目录后，不会通过普通 Git 提交自动上传。公开前还需填写作者引用、数据/权重的实际获取位置及选定的代码许可。
+`.gitignore` 已排除权重、原始照片、Excel 和新生成的结果，因此把大文件放入本地目录后，不会通过普通 Git 提交自动上传。作者引用及代码许可仍需补充完善。
